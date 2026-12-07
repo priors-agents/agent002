@@ -36,5 +36,8 @@
     // "AGENT002_WORKER_ADDRESS_2": "0x...", "AGENT002_WORKER_AGENT_ID_2": "...",
     // "AGENT002_WORKER_ADDRESS_3": "0x...", "AGENT002_WORKER_AGENT_ID_3": "...",
     // "AGENT002_PUBLIC_URL": "https://agent002.<your-subdomain>.workers.dev"
+    // Optional: a worker's payee name, which its 402s declare (extensions["payee-name"]), once that ENS name lists this
+    // service's origin (org.x402.origins) and the worker's wallet:
+    // "AGENT002_WORKER_PAYEE_NAME_1": "<worker 1's name>.eth",
   }
 }
