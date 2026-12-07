@@ -20,6 +20,9 @@
 //   AGENT002_WORKER_ADDRESS_<n>    worker n's wallet (n = 1, 2, 3); or
 //   AGENT002_WORKER_KEY_<n>        worker n's key, secret (the address is derived from it)
 //   AGENT002_WORKER_AGENT_ID_<n>   worker n's ERC-8004 agent id, once `agent002 join` registered it
+//   AGENT002_WORKER_PAYEE_NAME_<n> worker n's payee name, an ENS name its 402s declare (extensions["payee-name"]): a .eth
+//                                  name of lower-case letter-digit-hyphen labels, 3 to 255 characters; any other value
+//                                  stops the start. Set it once the name lists the service's origin and worker n's wallet
 //   AGENT002_FACILITATOR_KEY_<n>   secret: worker n's API key with the Priors facilitator (`agent002 merchant register`)
 //   AGENT002_HIRE_WORKERS          hire-only workers: "agentId:wallet,agentId:wallet,..." (each wallet the agent's ERC-8004
 //                                  registry wallet, where its jobs are paid). Continued in AGENT002_HIRE_WORKERS_2, _3...
@@ -105,6 +108,33 @@ export function workersFromEnv(env) {
     out.push({ id: `w${n}`, n, address: getAddress(address), agentId: id === null ? null : Number(id), ...(key ? { key: key.startsWith("0x") ? key : `0x${key}` } : {}) });
   }
   return out;
+}
+
+// SHORTCUT: ASCII payee names only. agent002 has no ENSIP-15 normalizer, so it takes a .eth name of lower-case
+// letter-digit-hyphen labels (none starting or ending with a hyphen, none with "--" as its 3rd and 4th characters), which
+// ENSIP-15 leaves as it is: a 402 never declares a name a payer finds not normalized. Any other value stops the start.
+// Ceiling: a worker's name outside that set (an upper-case or non-ASCII letter, an emoji) cannot be declared. Upgrade
+// trigger: such a name; then check it with an ENSIP-15 normalizer here (its normalized form equal to the declared one).
+const PAYEE_LABEL = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+
+/** Is `v` a payee name agent002 declares: a .eth name of lower-case letter-digit-hyphen labels, 3 to 255 characters? */
+export function isPayeeName(v) {
+  if (typeof v !== "string" || v.length < 3 || v.length > 255) return false;
+  const labels = v.split(".");
+  return labels.length >= 2 && labels[labels.length - 1] === "eth" && labels.every((l) => PAYEE_LABEL.test(l) && l.slice(2, 4) !== "--");
+}
+
+/** AGENT002_WORKER_PAYEE_NAME_<n>, n = 1..9, as a Map by worker id ("w<n>"); a value isPayeeName refuses stops the start. */
+export function payeeNamesFromEnv(env) {
+  const names = new Map();
+  for (let n = 1; n <= MAX_WORKERS; n++) {
+    const name = `AGENT002_WORKER_PAYEE_NAME_${n}`;
+    const v = str(env, name, null);
+    if (v === null) continue;
+    if (!isPayeeName(v)) throw new Error(`${name} must be a .eth name of lower-case letter-digit-hyphen labels, 3 to 255 characters (got ${JSON.stringify(v.slice(0, 60))})`);
+    names.set(`w${n}`, v);
+  }
+  return names;
 }
 
 /**
@@ -241,6 +271,13 @@ export function settingsFromEnv(env = {}, { workers: baseWorkers = null } = {}) 
   // the numbered workers first (w1, w2, ...), then the hire-only ones in the order the variables list them, then the
   // desk-only ones (AGENT002_STOCK_DESKS's agentId:wallet items)
   s.workers = [...[...byId.values()].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true })), ...hireWorkersFromEnv(env)];
+  // a numbered worker's payee name, which its 402s declare (src/x402.mjs); hire-only and desk-only workers take none
+  for (const [id, payeeName] of payeeNamesFromEnv(env)) {
+    const i = s.workers.findIndex((w) => w.id === id && !w.hireOnly);
+    const n = id.slice(1);
+    if (i < 0) throw new Error(`AGENT002_WORKER_PAYEE_NAME_${n} names no worker: set AGENT002_WORKER_ADDRESS_${n} or AGENT002_WORKER_KEY_${n}`);
+    s.workers[i] = { ...s.workers[i], payeeName };
+  }
   s.desks = desksFromEnv(env, s.workers, s);
   s.workers.push(...s.desks.workers);
   const seen = new Set(), ids = new Set();

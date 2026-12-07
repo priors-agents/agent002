@@ -11,7 +11,7 @@
 //   the buyer's wallet, then claims the job with the transaction hash (retrying while confirmations gather).
 //
 // The buyer's key comes from BUYER_KEY in the environment, never from an argument, and is never printed. The buyer
-// pays from an EOA (a plain key): the facilitator settles only EOA payers, and a PRIORS quote binds the payer's address.
+// pays from an EOA (a plain key), and a PRIORS quote binds the payer's address.
 // --rpc: Robinhood Chain's JSON-RPC (default the public one; the sandbox's http://127.0.0.1:8545 on a fork).
 import { ethers } from "ethers";
 import { createPayer, formatUsdg } from "@priors/x402";

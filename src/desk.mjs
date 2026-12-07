@@ -152,7 +152,7 @@ export function makeDesk({ settings, store, runner, facilitatorFor, rpc, sandbox
           token: "USDG", asset: USDG.address, decimals: USDG.decimals, method: "x402", x402Version: 2, scheme: "exact", network: NETWORK,
           available: workers.some((w) => !!facilitatorFor(w)),
           transfer: "EIP-3009 transferWithAuthorization, signed by the buyer and settled by the facilitator",
-          payer: "an EOA: the facilitator settles only EIP-3009 signatures from a plain key (no smart-contract wallets)",
+          payer: "an EOA or a contract account: the Priors facilitator settles an EIP-3009 authorization signed by a plain key or, since 2026-12-04, by a deployed contract account through its own ERC-1271 isValidSignature (an undeployed account's ERC-6492 signature is not taken)",
           how: "POST /jobs {minutes, task} -> 402 whose PAYMENT-REQUIRED asks minutes x rate USDG to the assigned worker's wallet -> send the same request with PAYMENT-SIGNATURE. A recipe: POST /recipes/{key} with its input -> 402 for the recipe's price -> the same request with PAYMENT-SIGNATURE",
         },
         {
@@ -377,6 +377,7 @@ export function makeDesk({ settings, store, runner, facilitatorFor, rpc, sandbox
       url: resource,
       description: describe(worker, amount),
       error: "PAYMENT-SIGNATURE header is required",
+      payeeName: worker.payeeName ?? null, // AGENT002_WORKER_PAYEE_NAME_<n>: the payTo worker's name, a desk's quote included
     });
     log?.info?.(`quote ${quote.id}: 402 for ${recipe ? `recipe ${recipe}` : desk ? `desk ${desk}` : `${minutes} min`}, ${amount} USDG to ${worker.id}`);
     return json(402, { ...pr, quote: { id: quote.id, worker: publicWorker(worker), ...(recipe ? { recipe } : {}), ...(desk ? { desk, input: order.input } : {}), minutes, amount, token: "USDG", expiresAt: new Date(quote.expiresAt).toISOString() } }, { "payment-required": encodeRequired(pr) });

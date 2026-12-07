@@ -7,8 +7,14 @@
 //   unpaid  POST /jobs                       -> 402, header PAYMENT-REQUIRED (base64 JSON), the same JSON as the body
 //   paid    POST /jobs + PAYMENT-SIGNATURE   -> facilitator verify, then settle, then 201 + PAYMENT-RESPONSE
 //
-// The Priors facilitator settles USDG only, and only for EOA payers (an EIP-3009 signature from a plain key): a buyer
-// pays from an EOA.
+// The Priors facilitator settles USDG only: an EIP-3009 authorization signed by a plain key or, since 2026-12-04, by a
+// deployed contract account through its own ERC-1271 isValidSignature (an undeployed account's ERC-6492 signature is not
+// taken). Nothing here refuses a contract payer first: the payment is held to its quote, then verified and settled there.
+//
+// A worker with a payee name (AGENT002_WORKER_PAYEE_NAME_<n>) names its payee: its 402 declares the name as
+// extensions["payee-name"] (the x402 Identity draft, RWA-ID/x402-Identity specs/extensions/payee-name.md), so a payer
+// can check on Ethereum mainnet that the name lists the origin it contacted and the requirement's payTo. The extension is
+// no part of the requirement: the paid retry is held to the requirement alone (sameRequirement).
 import { encodePaymentRequiredHeader, decodePaymentSignatureHeader, encodePaymentResponseHeader } from "@x402/core/http";
 import { NETWORK, USDG, sameAddress } from "./chain.mjs";
 
@@ -27,13 +33,30 @@ export function requirementFor(quote, { maxTimeoutSeconds }) {
   };
 }
 
-/** The 402 body (and, base64, the PAYMENT-REQUIRED header). */
-export function paymentRequired({ requirement, url, description, error }) {
+/** The payee-name extension for `name`, with the draft's schema as it writes it (payee-name.md:71-84 at 1f249a3e). */
+export function payeeNameExtension(name) {
+  return {
+    "payee-name": {
+      info: { name },
+      schema: {
+        $schema: "https://json-schema.org/draft/2020-12/schema",
+        type: "object",
+        properties: { name: { type: "string", minLength: 3, maxLength: 255, description: "An ENS name, ENSIP-15 normalized" } },
+        required: ["name"],
+        additionalProperties: false,
+      },
+    },
+  };
+}
+
+/** The 402 body (and, base64, the PAYMENT-REQUIRED header); with `payeeName`, its extensions["payee-name"]. */
+export function paymentRequired({ requirement, url, description, error, payeeName = null }) {
   return {
     x402Version: X402_VERSION,
     error,
     resource: { url, description, mimeType: "application/json" },
     accepts: [requirement],
+    ...(payeeName ? { extensions: payeeNameExtension(payeeName) } : {}),
   };
 }
 

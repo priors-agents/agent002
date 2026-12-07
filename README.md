@@ -59,6 +59,14 @@ assigns the job to the worker with that ERC-8004 id, and the 402's `payTo` is th
 worker here answers `404` (`unknown_worker`) and nothing is quoted; `POST /quote` takes `agentId` the same way. This is
 the Priors hire format v1's `POST /jobs`.
 
+A worker with a payee name names its payee in its 402. With `AGENT002_WORKER_PAYEE_NAME_<n>` set (an ENS name), every
+402 paid to worker n's wallet (a job, a recipe, a desk's brief) carries `extensions["payee-name"]`: `info.name`, the
+name, and the extension's schema, in the body and in `PAYMENT-REQUIRED` alike. Before it signs, a payer can check on
+Ethereum mainnet that the name lists both the origin it contacted (`org.x402.origins`) and the 402's `payTo`. The
+requirement and the paid retry are the same with or without it. The extension is the `payee-name` draft of
+[x402 Identity](https://github.com/RWA-ID/x402-Identity/blob/main/specs/extensions/payee-name.md), by its authors at
+RWA-ID.
+
 Paying means signing an EIP-3009 `transferWithAuthorization` for that amount and sending the same request again with
 it in `PAYMENT-SIGNATURE`: any x402 v2 client does this. With [`@priors/x402`](https://www.npmjs.com/package/@priors/x402):
 
@@ -78,8 +86,9 @@ Or the example buyer in this repository, which reads the manifest, pays, waits a
 BUYER_KEY=0x... node examples/hire.mjs https://<agent002 host> --minutes 2 --task "..."
 ```
 
-**Pay from an EOA** (a plain key). The Priors facilitator settles USDG only, by EIP-3009, and only for EOA payers:
-a smart-contract wallet's signature is not settled.
+**Pay from an EOA or a contract account.** The Priors facilitator settles USDG only, by EIP-3009: an authorization
+signed by a plain key or, since 2026-12-04, by a deployed contract account (a smart account) through its own ERC-1271
+`isValidSignature`. An undeployed account's ERC-6492 signature is not taken.
 
 ### In PRIORS, by transfer
 
@@ -388,6 +397,7 @@ All from the environment, the same names in Node and in the Worker (`vars` and s
 | `AGENT002_VERSION` | none | the source commit a deployment runs, given as the manifest's `version` |
 | `AGENT002_WORKER_ADDRESS_<n>` or `AGENT002_WORKER_KEY_<n>` | `.agent002/workers.json` | worker n's wallet (n = 1, 2, 3) |
 | `AGENT002_WORKER_AGENT_ID_<n>` | from `agent002 join` | worker n's ERC-8004 id |
+| `AGENT002_WORKER_PAYEE_NAME_<n>` | none | worker n's payee name, an ENS name its 402s declare as `extensions["payee-name"]`: a `.eth` name of lower-case letter-digit-hyphen labels, 3 to 255 characters (any other value stops the start). Set it once the name lists the service's origin (`org.x402.origins`) and worker n's wallet |
 | `AGENT002_FACILITATOR_KEY_<n>` | `.agent002/merchant.json` | secret: worker n's facilitator API key |
 | `AGENT002_HIRE_WORKERS` (then `_2`, `_3`, ...) | none | hire-only workers, `agentId:wallet,agentId:wallet,...` (each wallet the agent's registry wallet); a Worker variable holds about 5 KB, so a long list goes on in `_2`, `_3`... |
 | `AGENT002_HIRE_FACILITATOR_KEY` | none | secret: the facilitator API key that settles the hire-only workers' payments |
@@ -453,7 +463,8 @@ npm test             # network-free: prices, assignment, the PRIORS rules (reuse
                      # wrong token, failed tx...), the daily cap, receipts, the spend and time limits, the tools,
                      # the recipes (their 402, a bad input refused before it, a paid run and its result),
                      # the stock desks (each desk agent's 402 at its own wallet, every refusal before settlement,
-                     # each agent's per-job and daily caps, its budget shared with no other)
+                     # each agent's per-job and daily caps, its budget shared with no other), a worker's payee
+                     # name in its 402s (every other 402, and every 402 with no name set, the same bytes as before)
 npm run test:fork    # the whole flow on a local fork through the CLI (needs anvil): a USDG hire over x402 with its
                      # receipt, PRIORS payments and their refusals, and jobs spread over the three workers with each
                      # wallet up by exactly its jobs' prices; FORK_URL forks another node than the public RPC
