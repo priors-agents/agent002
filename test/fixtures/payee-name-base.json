@@ -1,0 +1,307 @@
+{
+  "from": "737d8a5",
+  "answers": {
+    "job-w1": {
+      "status": 402,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "payment-required",
+          "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FnZW50MDAyLnByaW9ycy50cmFkZS9qb2JzIiwiZGVzY3JpcHRpb24iOiIyIG1pbnV0ZShzKSBvZiBhZ2VudDAwMiB3b3JrZXIgdzEncyB0aW1lOiAwLjIwIFVTREcgdG8gMHgxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0NjYzIiwiYXNzZXQiOiIweDVmYzUzNjBEMDQwMGEwRmQ0ZjJhZjU1MkFERDA0MkQ3MTZGMWQxNjgiLCJhbW91bnQiOiIyMDAwMDAiLCJwYXlUbyI6IjB4MTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMSIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJHbG9iYWwgRG9sbGFyIiwidmVyc2lvbiI6IjEiLCJxdW90ZSI6InFfMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEifX1dfQ=="
+        ]
+      ],
+      "body": "{\n  \"x402Version\": 2,\n  \"error\": \"PAYMENT-SIGNATURE header is required\",\n  \"resource\": {\n    \"url\": \"https://agent002.priors.trade/jobs\",\n    \"description\": \"2 minute(s) of agent002 worker w1's time: 0.20 USDG to 0x1000000000000000000000000000000000000001\",\n    \"mimeType\": \"application/json\"\n  },\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"network\": \"eip155:4663\",\n      \"asset\": \"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\n      \"amount\": \"200000\",\n      \"payTo\": \"0x1000000000000000000000000000000000000001\",\n      \"maxTimeoutSeconds\": 300,\n      \"extra\": {\n        \"name\": \"Global Dollar\",\n        \"version\": \"1\",\n        \"quote\": \"q_00000000000000000000000000000001\"\n      }\n    }\n  ],\n  \"quote\": {\n    \"id\": \"q_00000000000000000000000000000001\",\n    \"worker\": {\n      \"id\": \"w1\",\n      \"agentId\": 9001,\n      \"wallet\": \"0x1000000000000000000000000000000000000001\"\n    },\n    \"minutes\": 2,\n    \"amount\": \"0.20\",\n    \"token\": \"USDG\",\n    \"expiresAt\": \"2026-12-07T12:05:00.000Z\"\n  }\n}"
+    },
+    "job-w2": {
+      "status": 402,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "payment-required",
+          "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FnZW50MDAyLnByaW9ycy50cmFkZS9qb2JzIiwiZGVzY3JpcHRpb24iOiIyIG1pbnV0ZShzKSBvZiBhZ2VudDAwMiB3b3JrZXIgdzIncyB0aW1lOiAwLjIwIFVTREcgdG8gMHgxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0NjYzIiwiYXNzZXQiOiIweDVmYzUzNjBEMDQwMGEwRmQ0ZjJhZjU1MkFERDA0MkQ3MTZGMWQxNjgiLCJhbW91bnQiOiIyMDAwMDAiLCJwYXlUbyI6IjB4MTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMiIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJHbG9iYWwgRG9sbGFyIiwidmVyc2lvbiI6IjEiLCJxdW90ZSI6InFfMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIifX1dfQ=="
+        ]
+      ],
+      "body": "{\n  \"x402Version\": 2,\n  \"error\": \"PAYMENT-SIGNATURE header is required\",\n  \"resource\": {\n    \"url\": \"https://agent002.priors.trade/jobs\",\n    \"description\": \"2 minute(s) of agent002 worker w2's time: 0.20 USDG to 0x1000000000000000000000000000000000000002\",\n    \"mimeType\": \"application/json\"\n  },\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"network\": \"eip155:4663\",\n      \"asset\": \"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\n      \"amount\": \"200000\",\n      \"payTo\": \"0x1000000000000000000000000000000000000002\",\n      \"maxTimeoutSeconds\": 300,\n      \"extra\": {\n        \"name\": \"Global Dollar\",\n        \"version\": \"1\",\n        \"quote\": \"q_00000000000000000000000000000002\"\n      }\n    }\n  ],\n  \"quote\": {\n    \"id\": \"q_00000000000000000000000000000002\",\n    \"worker\": {\n      \"id\": \"w2\",\n      \"agentId\": 9002,\n      \"wallet\": \"0x1000000000000000000000000000000000000002\"\n    },\n    \"minutes\": 2,\n    \"amount\": \"0.20\",\n    \"token\": \"USDG\",\n    \"expiresAt\": \"2026-12-07T12:05:00.000Z\"\n  }\n}"
+    },
+    "job-w3": {
+      "status": 402,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "payment-required",
+          "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FnZW50MDAyLnByaW9ycy50cmFkZS9qb2JzIiwiZGVzY3JpcHRpb24iOiIzIG1pbnV0ZShzKSBvZiBhZ2VudDAwMiB3b3JrZXIgdzMncyB0aW1lOiAwLjMwIFVTREcgdG8gMHgxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0NjYzIiwiYXNzZXQiOiIweDVmYzUzNjBEMDQwMGEwRmQ0ZjJhZjU1MkFERDA0MkQ3MTZGMWQxNjgiLCJhbW91bnQiOiIzMDAwMDAiLCJwYXlUbyI6IjB4MTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMyIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJHbG9iYWwgRG9sbGFyIiwidmVyc2lvbiI6IjEiLCJxdW90ZSI6InFfMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDMifX1dfQ=="
+        ]
+      ],
+      "body": "{\n  \"x402Version\": 2,\n  \"error\": \"PAYMENT-SIGNATURE header is required\",\n  \"resource\": {\n    \"url\": \"https://agent002.priors.trade/jobs\",\n    \"description\": \"3 minute(s) of agent002 worker w3's time: 0.30 USDG to 0x1000000000000000000000000000000000000003\",\n    \"mimeType\": \"application/json\"\n  },\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"network\": \"eip155:4663\",\n      \"asset\": \"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\n      \"amount\": \"300000\",\n      \"payTo\": \"0x1000000000000000000000000000000000000003\",\n      \"maxTimeoutSeconds\": 300,\n      \"extra\": {\n        \"name\": \"Global Dollar\",\n        \"version\": \"1\",\n        \"quote\": \"q_00000000000000000000000000000003\"\n      }\n    }\n  ],\n  \"quote\": {\n    \"id\": \"q_00000000000000000000000000000003\",\n    \"worker\": {\n      \"id\": \"w3\",\n      \"agentId\": 9003,\n      \"wallet\": \"0x1000000000000000000000000000000000000003\"\n    },\n    \"minutes\": 3,\n    \"amount\": \"0.30\",\n    \"token\": \"USDG\",\n    \"expiresAt\": \"2026-12-07T12:05:00.000Z\"\n  }\n}"
+    },
+    "job-any": {
+      "status": 402,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "payment-required",
+          "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FnZW50MDAyLnByaW9ycy50cmFkZS9qb2JzIiwiZGVzY3JpcHRpb24iOiIxIG1pbnV0ZShzKSBvZiBhZ2VudDAwMiB3b3JrZXIgdzEncyB0aW1lOiAwLjEwIFVTREcgdG8gMHgxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0NjYzIiwiYXNzZXQiOiIweDVmYzUzNjBEMDQwMGEwRmQ0ZjJhZjU1MkFERDA0MkQ3MTZGMWQxNjgiLCJhbW91bnQiOiIxMDAwMDAiLCJwYXlUbyI6IjB4MTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMSIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJHbG9iYWwgRG9sbGFyIiwidmVyc2lvbiI6IjEiLCJxdW90ZSI6InFfMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDQifX1dfQ=="
+        ]
+      ],
+      "body": "{\n  \"x402Version\": 2,\n  \"error\": \"PAYMENT-SIGNATURE header is required\",\n  \"resource\": {\n    \"url\": \"https://agent002.priors.trade/jobs\",\n    \"description\": \"1 minute(s) of agent002 worker w1's time: 0.10 USDG to 0x1000000000000000000000000000000000000001\",\n    \"mimeType\": \"application/json\"\n  },\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"network\": \"eip155:4663\",\n      \"asset\": \"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\n      \"amount\": \"100000\",\n      \"payTo\": \"0x1000000000000000000000000000000000000001\",\n      \"maxTimeoutSeconds\": 300,\n      \"extra\": {\n        \"name\": \"Global Dollar\",\n        \"version\": \"1\",\n        \"quote\": \"q_00000000000000000000000000000004\"\n      }\n    }\n  ],\n  \"quote\": {\n    \"id\": \"q_00000000000000000000000000000004\",\n    \"worker\": {\n      \"id\": \"w1\",\n      \"agentId\": 9001,\n      \"wallet\": \"0x1000000000000000000000000000000000000001\"\n    },\n    \"minutes\": 1,\n    \"amount\": \"0.10\",\n    \"token\": \"USDG\",\n    \"expiresAt\": \"2026-12-07T12:05:00.000Z\"\n  }\n}"
+    },
+    "recipe": {
+      "status": 402,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "payment-required",
+          "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FnZW50MDAyLnByaW9ycy50cmFkZS9yZWNpcGVzL2FnZW50LWZpbGUiLCJkZXNjcmlwdGlvbiI6Im9uZSBydW4gb2YgYWdlbnQwMDIncyByZWNpcGUgXCJBZ2VudCBmaWxlXCIgKGEgZml4ZWQgcHJpY2UpIGJ5IHdvcmtlciB3MjogMC4wNSBVU0RHIHRvIDB4MTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMiIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDY2MyIsImFzc2V0IjoiMHg1ZmM1MzYwRDA0MDBhMEZkNGYyYWY1NTJBREQwNDJENzE2RjFkMTY4IiwiYW1vdW50IjoiNTAwMDAiLCJwYXlUbyI6IjB4MTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMiIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJHbG9iYWwgRG9sbGFyIiwidmVyc2lvbiI6IjEiLCJxdW90ZSI6InFfMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDUifX1dfQ=="
+        ]
+      ],
+      "body": "{\n  \"x402Version\": 2,\n  \"error\": \"PAYMENT-SIGNATURE header is required\",\n  \"resource\": {\n    \"url\": \"https://agent002.priors.trade/recipes/agent-file\",\n    \"description\": \"one run of agent002's recipe \\\"Agent file\\\" (a fixed price) by worker w2: 0.05 USDG to 0x1000000000000000000000000000000000000002\",\n    \"mimeType\": \"application/json\"\n  },\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"network\": \"eip155:4663\",\n      \"asset\": \"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\n      \"amount\": \"50000\",\n      \"payTo\": \"0x1000000000000000000000000000000000000002\",\n      \"maxTimeoutSeconds\": 300,\n      \"extra\": {\n        \"name\": \"Global Dollar\",\n        \"version\": \"1\",\n        \"quote\": \"q_00000000000000000000000000000005\"\n      }\n    }\n  ],\n  \"quote\": {\n    \"id\": \"q_00000000000000000000000000000005\",\n    \"worker\": {\n      \"id\": \"w2\",\n      \"agentId\": 9002,\n      \"wallet\": \"0x1000000000000000000000000000000000000002\"\n    },\n    \"recipe\": \"agent-file\",\n    \"minutes\": 3,\n    \"amount\": \"0.05\",\n    \"token\": \"USDG\",\n    \"expiresAt\": \"2026-12-07T12:05:00.000Z\"\n  }\n}"
+    },
+    "desk-w1": {
+      "status": 402,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "payment-required",
+          "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FnZW50MDAyLnByaW9ycy50cmFkZS9kZXNrcy85MDAxL3N0b2NrLWJyaWVmP3Rva2VuPVRTTEEiLCJkZXNjcmlwdGlvbiI6Im9uZSBTdG9jayBUb2tlbiByZXNlYXJjaCBicmllZiAoYSBmaXhlZCBwcmljZSkgb24gVFNMQSBieSBkZXNrIGFnZW50ICM5MDAxOiAwLjA1IFVTREcgdG8gMHgxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo0NjYzIiwiYXNzZXQiOiIweDVmYzUzNjBEMDQwMGEwRmQ0ZjJhZjU1MkFERDA0MkQ3MTZGMWQxNjgiLCJhbW91bnQiOiI1MDAwMCIsInBheVRvIjoiMHgxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6Ikdsb2JhbCBEb2xsYXIiLCJ2ZXJzaW9uIjoiMSIsInF1b3RlIjoicV8wMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNiJ9fV19"
+        ]
+      ],
+      "body": "{\n  \"x402Version\": 2,\n  \"error\": \"PAYMENT-SIGNATURE header is required\",\n  \"resource\": {\n    \"url\": \"https://agent002.priors.trade/desks/9001/stock-brief?token=TSLA\",\n    \"description\": \"one Stock Token research brief (a fixed price) on TSLA by desk agent #9001: 0.05 USDG to 0x1000000000000000000000000000000000000001\",\n    \"mimeType\": \"application/json\"\n  },\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"network\": \"eip155:4663\",\n      \"asset\": \"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\n      \"amount\": \"50000\",\n      \"payTo\": \"0x1000000000000000000000000000000000000001\",\n      \"maxTimeoutSeconds\": 300,\n      \"extra\": {\n        \"name\": \"Global Dollar\",\n        \"version\": \"1\",\n        \"quote\": \"q_00000000000000000000000000000006\"\n      }\n    }\n  ],\n  \"quote\": {\n    \"id\": \"q_00000000000000000000000000000006\",\n    \"worker\": {\n      \"id\": \"w1\",\n      \"agentId\": 9001,\n      \"wallet\": \"0x1000000000000000000000000000000000000001\"\n    },\n    \"desk\": \"stock-brief\",\n    \"input\": {\n      \"token\": \"TSLA\"\n    },\n    \"minutes\": 1,\n    \"amount\": \"0.05\",\n    \"token\": \"USDG\",\n    \"expiresAt\": \"2026-12-07T12:05:00.000Z\"\n  }\n}"
+    },
+    "desk-only": {
+      "status": 402,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "payment-required",
+          "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FnZW50MDAyLnByaW9ycy50cmFkZS9kZXNrcy8yMDEwMS9zdG9jay1icmllZj90b2tlbj1UU0xBIiwiZGVzY3JpcHRpb24iOiJvbmUgU3RvY2sgVG9rZW4gcmVzZWFyY2ggYnJpZWYgKGEgZml4ZWQgcHJpY2UpIG9uIFRTTEEgYnkgZGVzayBhZ2VudCAjMjAxMDE6IDAuMDUgVVNERyB0byAweDMwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ2NjMiLCJhc3NldCI6IjB4NWZjNTM2MEQwNDAwYTBGZDRmMmFmNTUyQUREMDQyRDcxNkYxZDE2OCIsImFtb3VudCI6IjUwMDAwIiwicGF5VG8iOiIweDMwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzAwLCJleHRyYSI6eyJuYW1lIjoiR2xvYmFsIERvbGxhciIsInZlcnNpb24iOiIxIiwicXVvdGUiOiJxXzAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA3In19XX0="
+        ]
+      ],
+      "body": "{\n  \"x402Version\": 2,\n  \"error\": \"PAYMENT-SIGNATURE header is required\",\n  \"resource\": {\n    \"url\": \"https://agent002.priors.trade/desks/20101/stock-brief?token=TSLA\",\n    \"description\": \"one Stock Token research brief (a fixed price) on TSLA by desk agent #20101: 0.05 USDG to 0x3000000000000000000000000000000000000001\",\n    \"mimeType\": \"application/json\"\n  },\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"network\": \"eip155:4663\",\n      \"asset\": \"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\n      \"amount\": \"50000\",\n      \"payTo\": \"0x3000000000000000000000000000000000000001\",\n      \"maxTimeoutSeconds\": 300,\n      \"extra\": {\n        \"name\": \"Global Dollar\",\n        \"version\": \"1\",\n        \"quote\": \"q_00000000000000000000000000000007\"\n      }\n    }\n  ],\n  \"quote\": {\n    \"id\": \"q_00000000000000000000000000000007\",\n    \"worker\": {\n      \"id\": \"d20101\",\n      \"agentId\": 20101,\n      \"wallet\": \"0x3000000000000000000000000000000000000001\"\n    },\n    \"desk\": \"stock-brief\",\n    \"input\": {\n      \"token\": \"TSLA\"\n    },\n    \"minutes\": 1,\n    \"amount\": \"0.05\",\n    \"token\": \"USDG\",\n    \"expiresAt\": \"2026-12-07T12:05:00.000Z\"\n  }\n}"
+    },
+    "hire-only": {
+      "status": 402,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "payment-required",
+          "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULVNJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOiJodHRwczovL2FnZW50MDAyLnByaW9ycy50cmFkZS9qb2JzIiwiZGVzY3JpcHRpb24iOiIyIG1pbnV0ZShzKSBvZiBhZ2VudDAwMiB3b3JrZXIgYTIwMjAxJ3MgdGltZTogMC4yMCBVU0RHIHRvIDB4MjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMSIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDY2MyIsImFzc2V0IjoiMHg1ZmM1MzYwRDA0MDBhMEZkNGYyYWY1NTJBREQwNDJENzE2RjFkMTY4IiwiYW1vdW50IjoiMjAwMDAwIiwicGF5VG8iOiIweDIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzAwLCJleHRyYSI6eyJuYW1lIjoiR2xvYmFsIERvbGxhciIsInZlcnNpb24iOiIxIiwicXVvdGUiOiJxXzAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA4In19XX0="
+        ]
+      ],
+      "body": "{\n  \"x402Version\": 2,\n  \"error\": \"PAYMENT-SIGNATURE header is required\",\n  \"resource\": {\n    \"url\": \"https://agent002.priors.trade/jobs\",\n    \"description\": \"2 minute(s) of agent002 worker a20201's time: 0.20 USDG to 0x2000000000000000000000000000000000000001\",\n    \"mimeType\": \"application/json\"\n  },\n  \"accepts\": [\n    {\n      \"scheme\": \"exact\",\n      \"network\": \"eip155:4663\",\n      \"asset\": \"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\n      \"amount\": \"200000\",\n      \"payTo\": \"0x2000000000000000000000000000000000000001\",\n      \"maxTimeoutSeconds\": 300,\n      \"extra\": {\n        \"name\": \"Global Dollar\",\n        \"version\": \"1\",\n        \"quote\": \"q_00000000000000000000000000000008\"\n      }\n    }\n  ],\n  \"quote\": {\n    \"id\": \"q_00000000000000000000000000000008\",\n    \"worker\": {\n      \"id\": \"a20201\",\n      \"agentId\": 20201,\n      \"wallet\": \"0x2000000000000000000000000000000000000001\"\n    },\n    \"minutes\": 2,\n    \"amount\": \"0.20\",\n    \"token\": \"USDG\",\n    \"expiresAt\": \"2026-12-07T12:05:00.000Z\"\n  }\n}"
+    },
+    "manifest": {
+      "status": 200,
+      "headers": [
+        [
+          "access-control-allow-headers",
+          "content-type, payment-signature"
+        ],
+        [
+          "access-control-allow-methods",
+          "GET, POST, OPTIONS"
+        ],
+        [
+          "access-control-allow-origin",
+          "*"
+        ],
+        [
+          "access-control-expose-headers",
+          "payment-required, payment-response"
+        ],
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "body": "{\"name\":\"agent002\",\"description\":\"A fleet of AI workers that sell their time by the minute on Robinhood Chain. Hire one for N minutes: pay N x the rate in USDG over x402, or in PRIORS by transfer; or buy a recipe run (`recipes`): a fixed price in USDG over x402 for a finished result. The payment lands in the wallet of the worker that does the job. Each worker runs an agent loop with read-only Priors tools, under a wall-clock limit and a model-spend cap.\",\"source\":\"https://github.com/priors-agents/agent002\",\"version\":null,\"url\":\"https://agent002.priors.trade\",\"chain\":\"eip155:4663\",\"sandbox\":false,\"rate\":{\"perMinute\":{\"USDG\":\"0.10\",\"PRIORS\":\"25.00\"},\"perMinuteAtomic\":{\"USDG\":\"100000\",\"PRIORS\":\"25000000000000000000\"}},\"minutes\":{\"min\":1,\"max\":10},\"payment\":[{\"token\":\"USDG\",\"asset\":\"0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\",\"decimals\":6,\"method\":\"x402\",\"x402Version\":2,\"scheme\":\"exact\",\"network\":\"eip155:4663\",\"available\":true,\"transfer\":\"EIP-3009 transferWithAuthorization, signed by the buyer and settled by the facilitator\",\"payer\":\"an EOA: the facilitator settles only EIP-3009 signatures from a plain key (no smart-contract wallets)\",\"how\":\"POST /jobs {minutes, task} -> 402 whose PAYMENT-REQUIRED asks minutes x rate USDG to the assigned worker's wallet -> send the same request with PAYMENT-SIGNATURE. A recipe: POST /recipes/{key} with its input -> 402 for the recipe's price -> the same request with PAYMENT-SIGNATURE\"},{\"token\":\"PRIORS\",\"asset\":\"0xeDBf91223639800BCd5756815CAf908Df3b890bE\",\"decimals\":18,\"method\":\"transfer\",\"confirmations\":20,\"quoteValidSeconds\":1800,\"claimWindowHours\":48,\"payer\":\"an EOA: the transfer's transaction must be sent by the payer the quote names\",\"how\":\"POST /quote {minutes, payer} -> transfer the quoted amount of PRIORS to the quote's payTo -> POST /jobs {minutes, task, quote, payment: {token: \\\"PRIORS\\\", txHash}}\"}],\"workers\":[{\"id\":\"w1\",\"agentId\":9001,\"wallet\":\"0x1000000000000000000000000000000000000001\",\"record\":\"https://priors.trade/agent?id=9001\",\"jobsDone\":0,\"jobsActive\":0,\"earned\":{\"USDG\":\"0.00\",\"PRIORS\":\"0.00\"}},{\"id\":\"w2\",\"agentId\":9002,\"wallet\":\"0x1000000000000000000000000000000000000002\",\"record\":\"https://priors.trade/agent?id=9002\",\"jobsDone\":0,\"jobsActive\":0,\"earned\":{\"USDG\":\"0.00\",\"PRIORS\":\"0.00\"}},{\"id\":\"w3\",\"agentId\":9003,\"wallet\":\"0x1000000000000000000000000000000000000003\",\"record\":\"https://priors.trade/agent?id=9003\",\"jobsDone\":0,\"jobsActive\":0,\"earned\":{\"USDG\":\"0.00\",\"PRIORS\":\"0.00\"}},{\"id\":\"a20201\",\"agentId\":20201,\"wallet\":\"0x2000000000000000000000000000000000000001\",\"hireOnly\":true,\"jobsDone\":0,\"jobsActive\":0,\"earned\":{\"USDG\":\"0.00\",\"PRIORS\":\"0.00\"}}],\"model\":{\"name\":\"stub\",\"jobSpendCapUsd\":0.05,\"dailySpendCapUsd\":3,\"dailyLeftUsd\":3,\"accepting\":true},\"tools\":[\"priors_check\",\"agent_record\",\"score_of\",\"pool_stats\",\"stock_assets\",\"stock_position\",\"recent_activity\",\"find_services\",\"facilitator_info\",\"time_left\"],\"recipes\":[{\"key\":\"pool-brief\",\"title\":\"Pool brief\",\"description\":\"The Priors credit pool's figures now, what moved in its latest loan events, and which stock tokens its vault lends against.\",\"returns\":\"Markdown: the pool now (liquidity, principal out, utilisation, reserve, fees, bad debt, agents, open loans, terms), what moved over its latest loan events (borrows, repays, defaults, the most active agents, and the time they cover), and the stock collateral open or closed.\",\"price\":{\"USDG\":\"0.03\"},\"priceAtomic\":{\"USDG\":\"30000\"},\"timeLimitMinutes\":2,\"modelSpendCapUsd\":0.015,\"input\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false},\"example\":{},\"endpoint\":\"POST /recipes/pool-brief\"},{\"key\":\"watch-agents\",\"title\":\"Watch agents\",\"description\":\"A watch on a list of Priors agents: late or defaulted loans, freezes, and each agent's score against the one you last saw.\",\"returns\":\"Markdown: the alerts (a default, a freeze, a loan past due), one row per agent (verdict, open loans, late or defaulted, the pool score, the attested score score-gated pools read, Priors Score v2, the change since your last-seen score), and the scores now as one JSON line to pass as lastScores next time.\",\"price\":{\"USDG\":\"0.06\"},\"priceAtomic\":{\"USDG\":\"60000\"},\"timeLimitMinutes\":3,\"modelSpendCapUsd\":0.03,\"input\":{\"type\":\"object\",\"properties\":{\"agents\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":999999999999,\"description\":\"a Priors (ERC-8004) agent id, e.g. 462\"},\"minItems\":1,\"maxItems\":10,\"uniqueItems\":true,\"description\":\"1 to 10 Priors agent ids, each once\"},\"lastScores\":{\"type\":\"object\",\"propertyNames\":{\"pattern\":\"^[0-9]{1,12}$\"},\"additionalProperties\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":1000},\"maxProperties\":10,\"description\":\"optional: each agent's Priors Score v2 when you last looked, by agent id (the last line of the previous watch gives them)\"}},\"required\":[\"agents\"],\"additionalProperties\":false},\"example\":{\"agents\":[7634,7635,7636],\"lastScores\":{\"7634\":0}},\"endpoint\":\"POST /recipes/watch-agents\"},{\"key\":\"agent-file\",\"title\":\"Agent file\",\"description\":\"A readable due-diligence file on one Priors agent, from its free check and its public record.\",\"returns\":\"Markdown: identity, line and backing, record, open loans (past due or not), both scores with the next rung's needs, the owner's Ethos score, flags for a counterparty, and the sources with their snapshot time.\",\"price\":{\"USDG\":\"0.05\"},\"priceAtomic\":{\"USDG\":\"50000\"},\"timeLimitMinutes\":3,\"modelSpendCapUsd\":0.025,\"input\":{\"type\":\"object\",\"properties\":{\"agent\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":999999999999,\"description\":\"a Priors (ERC-8004) agent id, e.g. 462\"}},\"required\":[\"agent\"],\"additionalProperties\":false},\"example\":{\"agent\":7634},\"endpoint\":\"POST /recipes/agent-file\"},{\"key\":\"deal-check\",\"title\":\"Check agents before a deal\",\"description\":\"One verdict per Priors agent (clear, caution or stop) from its public record, for a list of agents you are about to deal with.\",\"returns\":\"Markdown: a table with each agent's verdict (clear, caution or stop) and the facts behind it, then a note on each caution or stop.\",\"price\":{\"USDG\":\"0.06\"},\"priceAtomic\":{\"USDG\":\"60000\"},\"timeLimitMinutes\":3,\"modelSpendCapUsd\":0.03,\"input\":{\"type\":\"object\",\"properties\":{\"agents\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":999999999999,\"description\":\"a Priors (ERC-8004) agent id, e.g. 462\"},\"minItems\":1,\"maxItems\":10,\"uniqueItems\":true,\"description\":\"1 to 10 Priors agent ids, each once\"},\"deal\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":300,\"description\":\"optional: the deal in a few words, e.g. \\\"a data feed paid 2 USDG a week\\\"\"}},\"required\":[\"agents\"],\"additionalProperties\":false},\"example\":{\"agents\":[7634,7635],\"deal\":\"a research job paid 1 USDG on delivery\"},\"endpoint\":\"POST /recipes/deal-check\"},{\"key\":\"score-explainer\",\"title\":\"Score explainer\",\"description\":\"Why a Priors agent's scores are what they are, and what would lift them, from its own figures.\",\"returns\":\"Markdown: both scores now, the components that carry them and those at zero, and the next steps in order of effect (with what each adds, and the next rung's needs), plus what would cost points.\",\"price\":{\"USDG\":\"0.04\"},\"priceAtomic\":{\"USDG\":\"40000\"},\"timeLimitMinutes\":2,\"modelSpendCapUsd\":0.02,\"input\":{\"type\":\"object\",\"properties\":{\"agent\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":999999999999,\"description\":\"a Priors (ERC-8004) agent id, e.g. 462\"}},\"required\":[\"agent\"],\"additionalProperties\":false},\"example\":{\"agent\":7634},\"endpoint\":\"POST /recipes/score-explainer\"}],\"desks\":[{\"agentId\":9001,\"wallet\":\"0x1000000000000000000000000000000000000001\",\"product\":\"stock-brief\",\"title\":\"Stock Token research brief\",\"jobsDone\":0,\"earned\":{\"USDG\":\"0.00\"},\"price\":{\"USDG\":\"0.05\"},\"priceAtomic\":{\"USDG\":\"50000\"},\"timeLimitMinutes\":1,\"modelSpendCapUsd\":0.02,\"dailySpendCapUsd\":0.5,\"dailyLeftUsd\":0.5,\"maxSteps\":2,\"accepting\":true,\"endpoint\":\"GET /desks/9001/stock-brief?token={symbol}\"},{\"agentId\":20101,\"wallet\":\"0x3000000000000000000000000000000000000001\",\"product\":\"stock-brief\",\"title\":\"Stock Token research brief\",\"jobsDone\":0,\"earned\":{\"USDG\":\"0.00\"},\"price\":{\"USDG\":\"0.05\"},\"priceAtomic\":{\"USDG\":\"50000\"},\"timeLimitMinutes\":1,\"modelSpendCapUsd\":0.02,\"dailySpendCapUsd\":0.5,\"dailyLeftUsd\":0.5,\"maxSteps\":2,\"accepting\":true,\"endpoint\":\"GET /desks/20101/stock-brief?token={symbol}\"}],\"endpoints\":{\"manifest\":\"GET /manifest\",\"quote\":\"POST /quote\",\"hire\":\"POST /jobs\",\"hireWorker\":\"POST /jobs {agentId, minutes, task}: that worker's time (POST /quote takes agentId too)\",\"recipes\":\"GET /recipes\",\"recipe\":\"POST /recipes/{key}\",\"job\":\"GET /jobs/{id}\",\"desks\":\"GET /desks\",\"desk\":\"GET or POST /desks/{agentId}/stock-brief?token={symbol}: a brief by that desk agent, per call\"}}"
+    }
+  }
+}
